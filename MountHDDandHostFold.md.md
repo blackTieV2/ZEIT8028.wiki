@@ -120,7 +120,7 @@ To automate running `update-VM` and `update-wiki` commands at startup.
     # Custom startup commands
     update-VM
     update-wiki
-        ```
+    ```
 3. Save and close the editor.
 
 By following these steps, you can ensure that your 500 GB virtual HDD and shared folder are mounted automatically and your custom commands are run each time the VM starts.
