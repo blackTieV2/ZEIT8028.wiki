@@ -12,6 +12,36 @@ This guide provides step-by-step instructions to set up and automate tasks on yo
     ```
 3. Identify the disk (e.g., `/dev/sdb`).
 
+## Task: Taking Ownership of All Folders and Files in the 8028HDD Drive
+
+To ensure you have the necessary permissions to modify all files and directories within the `8028HDD` drive, you need to take ownership of its contents. Follow the steps below to change the ownership to your user account.
+
+### Step 1: Open a Terminal
+1. Open a terminal in your Kali VM.
+
+### Step 2: Change Ownership
+2. Run the following command to change ownership of all files and directories in `/mnt/8028HDD` to your user. Replace `analyst` with your actual username if it is different.
+
+    ```bash
+    sudo chown -R analyst:analyst /mnt/8028HDD
+    ```
+
+    **Explanation:**
+    - `sudo`: Runs the command with superuser (root) privileges.
+    - `chown`: Command to change file ownership.
+    - `-R`: Applies the changes recursively to all files and directories within the specified path.
+    - `analyst:analyst`: Specifies the new owner and group for the files and directories.
+    - `/mnt/8028HDD`: The path to the drive where ownership should be changed.
+
+### Step 3: Verify the Changes
+3. Verify the ownership changes by listing the files with detailed information:
+
+    ```bash
+    ls -l /mnt/8028HDD
+    ```
+
+    This should show that all files and directories are now owned by the `analyst` user and group.
+
 ### Step 2: Mount the Disk
 1. Create a mount point:
     ```bash
