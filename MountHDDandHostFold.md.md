@@ -10,7 +10,44 @@ This guide provides step-by-step instructions to set up and automate tasks on yo
     ```bash
     sudo fdisk -l
     ```
-3. Identify the disk (e.g., `/dev/sdb`).
+3. Identify the 500 GB disk (e.g., `/dev/sdb`).
+
+### Step 2: Mount the Disk
+1. Create a mount point:
+    ```bash
+    sudo mkdir /mnt/8028HDD
+    ```
+2. Mount the disk:
+    ```bash
+    sudo mount /dev/sdb1 /mnt/8028HDD
+    ```
+3. Verify the mount:
+    ```bash
+    ls /mnt/8028HDD
+    ```
+
+### Step 3: Edit `/etc/fstab` to Automate Mounting
+1. Find the UUID of the partition:
+    ```bash
+    sudo blkid /dev/sdb1
+    ```
+2. Open `/etc/fstab` in a text editor:
+    ```bash
+    sudo nano /etc/fstab
+    ```
+3. Add the following line with the correct UUID:
+    ```plaintext
+    UUID=8564c20c-d8ea-4119-ae19-e762ddc45a5c /mnt/8028HDD ext4 defaults 0 2
+    ```
+4. Save and close the editor.
+5. Remount the filesystem:
+    ```bash
+    sudo mount -a
+    ```
+6. Reboot the VM to verify the changes:
+    ```bash
+    sudo reboot
+    ```
 
 ## Task: Taking Ownership of All Folders and Files in the 8028HDD Drive
 
