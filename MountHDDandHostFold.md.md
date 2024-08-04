@@ -78,7 +78,7 @@ This guide provides step-by-step instructions to set up and automate tasks on yo
 
 ## Automate Updating class Wiki and VM at Startup
 
-To automate running `update-VM` and `update-wiki` commands at startup, create a systemd service.
+To automate running `update-VM` and `update-wiki` commands at startup.
 
 ### Step 1: Using `~/.profile`
 1. Open your `~/.profile` file::
