@@ -2,7 +2,7 @@
 
 This guide provides step-by-step instructions to set up and automate tasks on your Forensics VM.
 
-## Task 1: Mounting the 500 GB Virtual HDD
+## Task 1: Mounting the Virtual HDD
 
 ### Step 1: Verify the Disk in Kali VM
 1. Power on the Kali VM.
@@ -10,7 +10,7 @@ This guide provides step-by-step instructions to set up and automate tasks on yo
     ```bash
     sudo fdisk -l
     ```
-3. Identify the 500 GB disk (e.g., `/dev/sdb`).
+3. Identify the disk (e.g., `/dev/sdb`).
 
 ### Step 2: Mount the Disk
 1. Create a mount point:
