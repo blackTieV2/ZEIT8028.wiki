@@ -107,41 +107,20 @@ To ensure you have the necessary permissions to modify all files and directories
     ```
 
 ## Automate Commands at Startup
+This method runs the commands every time you log in.
+To automate running `update-VM` and `update-wiki` commands at startup.
 
-To automate running `update-VM` and `update-wiki` commands at startup, create a systemd service.
-
-### Step 1: Create a systemd Service File
+### Step 1: Open your `~/.profile` file:
 1. Create the service file:
     ```bash
-    sudo nano /etc/systemd/system/update-scripts.service
+    nano ~/.profile
     ```
-2. Add the following content:
+2. Add the commands at the end of the file:
     ```ini
-    [Unit]
-    Description=Run custom update scripts at startup
-
-    [Service]
-    Type=oneshot
-    ExecStart=/bin/bash -c 'update-VM && update-wiki'
-    RemainAfterExit=true
-
-    [Install]
-    WantedBy=multi-user.target
-    ```
+    # Custom startup commands
+    update-VM
+    update-wiki
+        ```
 3. Save and close the editor.
-
-### Step 2: Enable and Start the Service
-1. Enable the service to run at startup:
-    ```bash
-    sudo systemctl enable update-scripts.service
-    ```
-2. Start the service to test it:
-    ```bash
-    sudo systemctl start update-scripts.service
-    ```
-3. Check the status of the service:
-    ```bash
-    sudo systemctl status update-scripts.service
-    ```
 
 By following these steps, you can ensure that your 500 GB virtual HDD and shared folder are mounted automatically and your custom commands are run each time the VM starts.
