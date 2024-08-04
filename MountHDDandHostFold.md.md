@@ -80,39 +80,18 @@ This guide provides step-by-step instructions to set up and automate tasks on yo
 
 To automate running `update-VM` and `update-wiki` commands at startup, create a systemd service.
 
-### Step 1: Create a systemd Service File
-1. Create the service file:
+### Step 1: Using `~/.profile`
+1. Open your `~/.profile` file::
     ```bash
-    sudo nano /etc/systemd/system/update-scripts.service
+    nano ~/.profile
     ```
-2. Add the following content:
+2. Add the commands at the end of the file:
     ```ini
-    [Unit]
-    Description=Run custom update scripts at startup
-
-    [Service]
-    Type=oneshot
-    ExecStart=/bin/bash -c 'update-VM && update-wiki'
-    RemainAfterExit=true
-
-    [Install]
-    WantedBy=multi-user.target
+    update-VM
+    update-wiki
     ```
 3. Save and close the editor.
 
-### Step 2: Enable and Start the Service
-1. Enable the service to run at startup:
-    ```bash
-    sudo systemctl enable update-scripts.service
-    ```
-2. Start the service to test it:
-    ```bash
-    sudo systemctl start update-scripts.service
-    ```
-3. Check the status of the service:
-    ```bash
-    sudo systemctl status update-scripts.service
-    ```
 
 By following these steps, you can ensure that your virtual HDD and shared folder are mounted automatically and your custom commands are run each time the VM starts.
 
