@@ -1,4 +1,4 @@
-# Forensics VM Setup Guide
+# How to Mount an Attached Virtual Drive and Mount a Host Folder.
 
 This guide provides step-by-step instructions to set up and automate tasks on your Forensics VM.
 
@@ -76,7 +76,7 @@ This guide provides step-by-step instructions to set up and automate tasks on yo
     sudo reboot
     ```
 
-## Automate Commands at Startup
+## Automate Updating class Wiki and VM at Startup
 
 To automate running `update-VM` and `update-wiki` commands at startup, create a systemd service.
 
@@ -114,5 +114,5 @@ To automate running `update-VM` and `update-wiki` commands at startup, create a 
     sudo systemctl status update-scripts.service
     ```
 
-By following these steps, you can ensure that your 500 GB virtual HDD and shared folder are mounted automatically and your custom commands are run each time the VM starts.
+By following these steps, you can ensure that your virtual HDD and shared folder are mounted automatically and your custom commands are run each time the VM starts.
 
