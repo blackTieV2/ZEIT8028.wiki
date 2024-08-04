@@ -49,7 +49,7 @@ This guide provides step-by-step instructions to set up and automate tasks on yo
     sudo reboot
     ```
 
-## Task: Taking Ownership of All Folders and Files in the 8028HDD Drive
+### Taking Ownership of All Folders and Files in the 8028HDD Drive
 
 To ensure you have the necessary permissions to modify all files and directories within the `8028HDD` drive, you need to take ownership of its contents. Follow the steps below to change the ownership to your user account.
 
@@ -79,43 +79,6 @@ To ensure you have the necessary permissions to modify all files and directories
 
     This should show that all files and directories are now owned by the `analyst` user and group.
 
-### Step 2: Mount the Disk
-1. Create a mount point:
-    ```bash
-    sudo mkdir /mnt/8028HDD
-    ```
-2. Mount the disk:
-    ```bash
-    sudo mount /dev/sdb1 /mnt/8028HDD
-    ```
-3. Verify the mount:
-    ```bash
-    ls /mnt/8028HDD
-    ```
-
-### Step 3: Edit `/etc/fstab` to Automate Mounting
-1. Find the UUID of the partition:
-    ```bash
-    sudo blkid /dev/sdb1
-    ```
-2. Open `/etc/fstab` in a text editor:
-    ```bash
-    sudo nano /etc/fstab
-    ```
-3. Add the following line with the correct UUID:
-    ```plaintext
-    UUID=8564c20c-d8ea-4119-ae19-e762ddc45a5c /mnt/8028HDD ext4 defaults 0 2
-    ```
-4. Save and close the editor.
-5. Remount the filesystem:
-    ```bash
-    sudo mount -a
-    ```
-6. Reboot the VM to verify the changes:
-    ```bash
-    sudo reboot
-    ```
-
 ## Task 2: Setting Up Shared Folder to Mount Automatically
 
 ### Step 1: Create a Mount Point
@@ -143,22 +106,42 @@ To ensure you have the necessary permissions to modify all files and directories
     sudo reboot
     ```
 
-## Automate Updating class Wiki and VM at Startup
+## Automate Commands at Startup
 
-To automate running `update-VM` and `update-wiki` commands at startup.
+To automate running `update-VM` and `update-wiki` commands at startup, create a systemd service.
 
-### Step 1: Using `~/.profile`
-1. Open your `~/.profile` file::
+### Step 1: Create a systemd Service File
+1. Create the service file:
     ```bash
-    nano ~/.profile
+    sudo nano /etc/systemd/system/update-scripts.service
     ```
-2. Add the commands at the end of the file:
+2. Add the following content:
     ```ini
-    update-VM
-    update-wiki
+    [Unit]
+    Description=Run custom update scripts at startup
+
+    [Service]
+    Type=oneshot
+    ExecStart=/bin/bash -c 'update-VM && update-wiki'
+    RemainAfterExit=true
+
+    [Install]
+    WantedBy=multi-user.target
     ```
 3. Save and close the editor.
 
+### Step 2: Enable and Start the Service
+1. Enable the service to run at startup:
+    ```bash
+    sudo systemctl enable update-scripts.service
+    ```
+2. Start the service to test it:
+    ```bash
+    sudo systemctl start update-scripts.service
+    ```
+3. Check the status of the service:
+    ```bash
+    sudo systemctl status update-scripts.service
+    ```
 
-By following these steps, you can ensure that your virtual HDD and shared folder are mounted automatically and your custom commands are run each time the VM starts.
-
+By following these steps, you can ensure that your 500 GB virtual HDD and shared folder are mounted automatically and your custom commands are run each time the VM starts.
